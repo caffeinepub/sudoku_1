@@ -1,0 +1,164 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Digital Ink — deep charcoal + amber gold + teal accent */
+    --background: 0.09 0.012 258;
+    --foreground: 0.94 0.008 85;
+    --card: 0.14 0.016 258;
+    --card-foreground: 0.94 0.008 85;
+    --popover: 0.14 0.016 258;
+    --popover-foreground: 0.94 0.008 85;
+    --primary: 0.76 0.19 72;
+    --primary-foreground: 0.09 0.012 258;
+    --secondary: 0.2 0.018 258;
+    --secondary-foreground: 0.94 0.008 85;
+    --muted: 0.18 0.016 258;
+    --muted-foreground: 0.55 0.018 258;
+    --accent: 0.7 0.17 195;
+    --accent-foreground: 0.09 0.012 258;
+    --destructive: 0.6 0.22 22;
+    --destructive-foreground: 0.94 0.008 85;
+    --border: 0.24 0.02 258;
+    --input: 0.2 0.018 258;
+    --ring: 0.76 0.19 72;
+    --radius: 0.625rem;
+    --chart-1: 0.76 0.19 72;
+    --chart-2: 0.7 0.17 195;
+    --chart-3: 0.68 0.18 160;
+    --chart-4: 0.6 0.22 22;
+    --chart-5: 0.7 0.15 310;
+    --sidebar: 0.12 0.014 258;
+    --sidebar-foreground: 0.94 0.008 85;
+    --sidebar-primary: 0.76 0.19 72;
+    --sidebar-primary-foreground: 0.09 0.012 258;
+    --sidebar-accent: 0.2 0.018 258;
+    --sidebar-accent-foreground: 0.94 0.008 85;
+    --sidebar-border: 0.24 0.02 258;
+    --sidebar-ring: 0.76 0.19 72;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", sans-serif;
+  }
+}
+
+/* === Sudoku Board === */
+.sudoku-board-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  background: oklch(0.3 0.028 258);
+  border: 3px solid oklch(0.3 0.028 258);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px oklch(0.76 0.19 72 / 0.12), 0 0 60px
+    oklch(0.76 0.19 72 / 0.08), 0 30px 80px oklch(0 0 0 / 0.6);
+}
+
+.sudoku-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: oklch(0.22 0.02 258);
+}
+
+.sudoku-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Satoshi", sans-serif;
+  font-size: clamp(13px, 2.4vw, 22px);
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  transition: background-color 0.08s ease;
+  background: oklch(0.14 0.016 258);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sudoku-cell:focus-visible {
+  z-index: 2;
+  outline: 2px solid oklch(0.76 0.19 72 / 0.6);
+  outline-offset: -2px;
+}
+
+/* Notes grid inside cell */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+  gap: 0;
+}
+
+.note-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(5px, 0.85vw, 8px);
+  font-weight: 500;
+  line-height: 1;
+  color: oklch(0.58 0.08 258);
+}
+
+/* === Win confetti === */
+@keyframes confetti-drift {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-220px) rotate(540deg) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confetti-drift 1.4s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(0.76 0.19 72 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 50px oklch(0.76 0.19 72 / 0.6);
+  }
+}
+
+.win-glow {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
